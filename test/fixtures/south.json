@@ -1,0 +1,56 @@
+{
+  "sections": [
+    {
+      "id": "T",
+      "ends": ["C", "D"],
+      "length": 40,
+      "joints": [
+        { "id": "K1", "at": 15 },
+        { "id": "K2", "at": 25 }
+      ]
+    }
+  ],
+  "crawler": [
+    { "id": "w1", "unit": "old", "boot": "1", "end": "C", "odometer": 14, "slip": true },
+    { "id": "w2", "unit": "old", "boot": "1", "end": "C", "odometer": 15, "slip": true },
+    { "id": "w3", "unit": "old", "boot": "1", "end": "C", "odometer": 19, "slip": true },
+    { "id": "w4", "unit": "old", "boot": "1", "end": "C", "odometer": 26, "slip": true },
+    { "id": "w5", "unit": "new", "boot": "2", "end": "D", "odometer": 12, "landmark": "K2", "direction": "towards-C" },
+    { "id": "w7", "unit": "new", "boot": "2", "end": "D", "odometer": 2, "direction": "towards-C" },
+    { "id": "w8", "unit": "new", "boot": "2", "end": "D", "odometer": 17, "direction": "towards-C" },
+    { "id": "w9", "unit": "new", "boot": "2", "end": "D", "odometer": 22, "direction": "towards-C" },
+    { "id": "w10", "unit": "new", "boot": "2", "end": "D", "odometer": 27, "direction": "towards-C" },
+    { "id": "w6", "unit": "new", "boot": "3", "end": "D", "odometer": 13, "landmark": "K2", "direction": "towards-C" }
+  ],
+  "frames": [
+    { "id": "g1", "obs": "w1", "visible": ["upper"], "blocked": ["lower"] },
+    { "id": "g2", "obs": "w2", "visible": ["upper"], "blocked": ["lower"] },
+    { "id": "g3", "obs": "w3", "visible": ["upper", "lower"], "blocked": [] },
+    { "id": "g4", "obs": "w4", "visible": ["lower"], "blocked": ["upper"] },
+    { "id": "g5", "obs": "w5", "visible": ["upper", "lower"], "blocked": [] },
+    { "id": "g7", "obs": "w7", "visible": ["upper", "lower"], "blocked": [] },
+    { "id": "g8", "obs": "w8", "visible": ["upper", "lower"], "blocked": [] },
+    { "id": "g9", "obs": "w9", "visible": ["upper", "lower"], "blocked": [] },
+    { "id": "g10", "obs": "w10", "visible": ["upper", "lower"], "blocked": [] },
+    { "id": "g6", "obs": "w6", "visible": ["upper", "lower"], "blocked": [] }
+  ],
+  "access": [
+    { "id": "n1", "unit": "new", "end": "D", "kind": "return-command", "at": 28 },
+    { "id": "n2", "unit": "new", "end": "D", "kind": "out", "at": 30 }
+  ],
+  "repairs": [
+    { "id": "rr1", "kind": "started", "joint": "K1", "source": "g3", "at": 22 }
+  ],
+  "requests": [
+    { "id": "q3", "needs": "joint", "joint": "K2" },
+    { "id": "q4", "needs": "whole-section", "section": "T" }
+  ],
+  "tags": [
+    { "id": "tn1", "kind": "found-joint", "joint": "K2", "obs": "w5", "end": "D" },
+    { "id": "tn2", "kind": "found-joint", "joint": "K2", "obs": "w6", "end": "D" },
+    { "id": "tn3", "kind": "relocated", "from": "K1", "joint": "K2", "source": "g3", "at": 26 }
+  ],
+  "contact": [
+    { "id": "cc1", "end": "D", "unit": "new", "usable": true, "at": 24 }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "sections": [
+    {
+      "id": "S",
+      "ends": [
+        "A",
+        "B"
+      ],
+      "length": 40,
+      "joints": [
+        {
+          "id": "J1",
+          "at": 16
+        },
+        {
+          "id": "J2",
+          "at": 22
+        }
+      ]
+    }
+  ],
+  "crawler": [
+    {
+      "id": "v1",
+      "unit": "old",
+      "boot": "1",
+      "end": "A",
+      "odometer": 17,
+      "slip": true
+    },
+    {
+      "id": "v2",
+      "unit": "new",
+      "boot": "2",
+      "end": "B",
+      "odometer": 18,
+      "landmark": "J2",
+      "direction": "towards-A"
+    },
+    {
+      "id": "v3",
+      "unit": "old",
+      "boot": "1",
+      "end": "A",
+      "odometer": 18,
+      "slip": true
+    }
+  ],
+  "frames": [
+    {
+      "id": "f1",
+      "obs": "v1",
+      "visible": [
+        "upper"
+      ],
+      "blocked": [
+        "lower"
+      ]
+    },
+    {
+      "id": "f2",
+      "obs": "v2",
+      "visible": [
+        "upper",
+        "lower"
+      ],
+      "blocked": []
+    },
+    {
+      "id": "f3",
+      "obs": "v3",
+      "visible": [
+        "lower"
+      ],
+      "blocked": [
+        "upper"
+      ]
+    }
+  ],
+  "access": [
+    {
+      "id": "m1",
+      "unit": "old",
+      "end": "A",
+      "kind": "return-command",
+      "at": 17
+    },
+    {
+      "id": "m2",
+      "unit": "old",
+      "end": "A",
+      "kind": "out",
+      "at": 22
+    }
+  ],
+  "repairs": [
+    {
+      "id": "r1",
+      "kind": "started",
+      "joint": "J1",
+      "source": "f1",
+      "at": 20
+    }
+  ],
+  "requests": [
+    {
+      "id": "q1",
+      "needs": "joint",
+      "joint": "J2"
+    },
+    {
+      "id": "q2",
+      "needs": "whole-section",
+      "section": "S"
+    }
+  ],
+  "tags": [
+    {
+      "id": "on1",
+      "kind": "found-joint",
+      "joint": "J2",
+      "obs": "v2",
+      "end": "B"
+    },
+    {
+      "id": "on2",
+      "kind": "relocated",
+      "from": "J1",
+      "joint": "J2",
+      "source": "f1",
+      "at": 24
+    }
+  ],
+  "contact": [
+    {
+      "id": "c1",
+      "end": "B",
+      "unit": "new",
+      "usable": true,
+      "at": 18
+    }
+  ]
+}
